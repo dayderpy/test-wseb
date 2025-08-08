@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Interactive Website</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      text-align: center;
+      margin: 0;
+      padding: 0;
+      background-color: #f0f0f0;
+      transition: background-color 0.5s ease;
+    }
+
+    h1 {
+      margin-top: 50px;
+    }
+
+    button {
+      padding: 10px 20px;
+      font-size: 16px;
+      background-color: #4CAF50;
+      color: white;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      margin-top: 20px;
+      transition: background-color 0.3s;
+    }
+
+    button:hover {
+      background-color: #45a049;
+    }
+
+    p {
+      font-size: 18px;
+      margin-top: 20px;
+    }
+  </style>
+</head>
+<body>
+  <h1>Welcome to My Interactive Page</h1>
+  <button onclick="changeBackground()">Click Me!</button>
+  <p id="message"></p>
+
+  <script>
+    const colors = ["#FFC0CB", "#FFD700", "#87CEFA", "#98FB98", "#FFB6C1", "#DDA0DD"];
+    const messages = [
+      "Hello there! 👋",
+      "You’re awesome! 🌟",
+      "Keep smiling 😄",
+      "Have a great day! 🌈",
+      "Stay curious 🔍",
+      "Dream big ✨"
+    ];
+
+    function changeBackground() {
+      // Pick random color
+      const randomColor = colors[Math.floor(Math.random() * colors.length)];
+      document.body.style.backgroundColor = randomColor;
+
+      // Pick random message
+      const randomMessage = messages[Math.floor(Math.random() * messages.length)];
+      document.getElementById("message").textContent = randomMessage;
+    }
+  </script>
+</body>
+</html>
